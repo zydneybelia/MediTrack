@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="caad0e6573f01310a980ff604ab8b756" label="Service History" max_length="40" name="x_2320799_meditr_0_service_history" type="collection">
+        <element label="Technician" max_length="32" name="technician" reference="sys_user" type="reference"/>
+        <element label="Equipment" mandatory="true" max_length="32" name="equipment" reference="x_2320799_meditr_0_equipment" type="reference"/>
+        <element label="Repair Date" mandatory="true" max_length="40" name="repair_date" type="glide_date"/>
+        <element label="Fault Report" max_length="32" name="fault_report" reference="x_2320799_meditr_0_fault_report" type="reference"/>
+        <element label="Work Performed" max_length="4000" name="work_performed" type="string"/>
+        <element label="Outcome" max_length="40" name="outcome" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Unresolved" sequence="3" value="unresolved"/>
+                <element inactive_on_update="false" label="Parts Ordered" sequence="1" value="parts_ordered"/>
+                <element inactive_on_update="false" label="Fixed" sequence="0" value="fixed"/>
+                <element inactive_on_update="false" label="Replaced" sequence="2" value="replaced"/>
+            </choice>
+        </element>
+        <index name="index">
+            <element name="equipment"/>
+        </index>
+        <index name="index2">
+            <element name="fault_report"/>
+        </index>
+        <index name="index3">
+            <element name="technician"/>
+        </index>
+    </element>
+</database>

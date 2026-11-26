@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_wizard_answer">
+    <sys_wizard_answer action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <answer>New Fault Report</answer>
+        <button_label/>
+        <dependent_value/>
+        <element/>
+        <name>Fault Report</name>
+        <next_question/>
+        <order>100</order>
+        <payload_name/>
+        <question display_value="Task" name="Task">c916031a90501310493a380252eb0e5a</question>
+        <roles/>
+        <script/>
+        <sys_class_name>sys_wizard_answer</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-11-26 17:52:29</sys_created_on>
+        <sys_id>4e47c66973b01310a980ff604ab8b71c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Fault Report</sys_name>
+        <sys_package display_value="MediTrack" source="x_2320799_meditr_0">c5c86edb736c1310a980ff604ab8b762</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MediTrack">c5c86edb736c1310a980ff604ab8b762</sys_scope>
+        <sys_update_name>sys_wizard_answer_4e47c66973b01310a980ff604ab8b71c</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-11-26 17:52:29</sys_updated_on>
+        <table/>
+        <target_url>x_2320799_meditr_0_fault_report.do</target_url>
+        <type>1</type>
+    </sys_wizard_answer>
+</record_update>

@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_dictionary action="DELETE" element="" table="x_2320799_meditr_0_equipment">
+        <active>true</active>
+        <array>false</array>
+        <attributes>enforce_dot_walk_cross_scope_access=true</attributes>
+        <audit>false</audit>
+        <calculation/>
+        <choice>0</choice>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element/>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <internal_type display_value="Collection">collection</internal_type>
+        <mandatory>false</mandatory>
+        <max_length>40</max_length>
+        <name>x_2320799_meditr_0_equipment</name>
+        <next_element/>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_dictionary</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-11-26 17:44:29</sys_created_on>
+        <sys_id>8175ca6573b01310a980ff604ab8b764</sys_id>
+        <sys_name>x_2320799_meditr_0_equipment</sys_name>
+        <sys_package display_value="MediTrack" source="x_2320799_meditr_0">c5c86edb736c1310a980ff604ab8b762</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MediTrack">c5c86edb736c1310a980ff604ab8b762</sys_scope>
+        <sys_update_name>sys_dictionary_x_2320799_meditr_0_equipment_null</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-11-26 17:44:29</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_dictionary>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="MediTrack">c5c86edb736c1310a980ff604ab8b762</application>
+        <file_path/>
+        <instance_id>34e0c11b93e8d3d8c4e8ddd548373cb9</instance_id>
+        <instance_name>dev488495</instance_name>
+        <merge_base/>
+        <name>sys_dictionary_x_2320799_meditr_0_equipment_null</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update><sys_dictionary action="INSERT_OR_UPDATE" element="" table="x_2320799_meditr_0_equipment"><active>true</active><array>false</array><attributes>enforce_dot_walk_cross_scope_access=true</attributes><audit>false</audit><calculation/><choice>0</choice><choice_field/><choice_table/><column_label/><comments/><create_roles/><default_value/><defaultsort/><delete_roles/><dependent/><dependent_on_field/><display>false</display><dynamic_creation>false</dynamic_creation><dynamic_creation_script/><dynamic_default_value/><dynamic_ref_qual/><element/><element_reference>false</element_reference><foreign_database/><formula/><function_definition/><function_field>false</function_field><internal_type display_value="Collection">collection</internal_type><mandatory>false</mandatory><max_length>40</max_length><name>x_2320799_meditr_0_equipment</name><next_element/><primary>false</primary><read_only>false</read_only><read_only_option/><read_roles/><reference/><reference_cascade_rule/><reference_floats>false</reference_floats><reference_key/><reference_qual/><reference_qual_condition/><reference_type/><spell_check>false</spell_check><staged>false</staged><sys_class_name>sys_dictionary</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-11-26 17:44:29</sys_created_on><sys_id>8175ca6573b01310a980ff604ab8b764</sys_id><sys_name>x_2320799_meditr_0_equipment</sys_name><sys_package display_value="MediTrack" source="x_2320799_meditr_0">c5c86edb736c1310a980ff604ab8b762</sys_package><sys_policy/><sys_scope display_value="MediTrack">c5c86edb736c1310a980ff604ab8b762</sys_scope><sys_update_name>sys_dictionary_x_2320799_meditr_0_equipment_null</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-11-26 17:44:29</sys_updated_on><table_reference>false</table_reference><text_index>false</text_index><unique>false</unique><use_dependent_field>false</use_dependent_field><use_dynamic_default>false</use_dynamic_default><use_reference_qualifier>simple</use_reference_qualifier><virtual>false</virtual><virtual_type>script</virtual_type><widget/><write_roles/><xml_view>false</xml_view></sys_dictionary></record_update>]]></payload>
+        <payload_hash>1970865794</payload_hash>
+        <record_name>Equipment</record_name>
+        <reverted_from/>
+        <source>ec6ca69373ac1310a980ff604ab8b736</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-11-26 17:44:30</sys_created_on>
+        <sys_id>0d75ca6573b01310a980ff604ab8b783</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a218f578db0000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-11-26 17:44:30</sys_updated_on>
+        <type>Dictionary</type>
+        <update_guid>4d75ca65eeb013109fa3c8d8be49a882</update_guid>
+        <update_guid_history>4d75ca65eeb013109fa3c8d8be49a882:1970865794,3a94022570b01310522347959934ece4:-1166736050,a6bdf9a56f701310e8c31916a5d945f2:1970865794</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-11-26 17:49:35</sys_created_on>
+        <sys_db_object display_value="" name="sys_dictionary">sys_dictionary</sys_db_object>
+        <sys_id>3b25cfe3944c443e8692ef32bf960504</sys_id>
+        <sys_metadata>8175ca6573b01310a980ff604ab8b764</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_2320799_meditr_0_equipment</sys_name>
+        <sys_package display_value="MediTrack" source="x_2320799_meditr_0">c5c86edb736c1310a980ff604ab8b762</sys_package>
+        <sys_parent display_value="Meditr 0 Equipment">3c75ca6573b01310a980ff604ab8b761</sys_parent>
+        <sys_policy/>
+        <sys_scope display_value="MediTrack">c5c86edb736c1310a980ff604ab8b762</sys_scope>
+        <sys_scope_delete display_value="">0177b16107674022800b7a99f3905a24</sys_scope_delete>
+        <sys_update_name>sys_dictionary_x_2320799_meditr_0_equipment_null</sys_update_name>
+        <sys_update_version display_value="sys_dictionary_x_2320799_meditr_0_equipment_null">0d75ca6573b01310a980ff604ab8b783</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-11-26 17:49:35</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>
