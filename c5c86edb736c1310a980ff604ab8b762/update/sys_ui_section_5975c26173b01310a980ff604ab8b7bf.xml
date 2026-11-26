@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update>
-    <sys_ui_section caption="" section_id="83bd39a173701310a980ff604ab8b7cc" sys_domain="global" table="x_2320799_meditr_0_equipment" version="3" view="">
+    <sys_ui_section caption="" section_id="5975c26173b01310a980ff604ab8b7bf" sys_domain="global" table="x_2320799_meditr_0_equipment" version="3" view="">
         <sys_ui_section action="INSERT_OR_UPDATE">
             <caption/>
             <header>false</header>
@@ -7,19 +7,19 @@
             <roles/>
             <sys_class_name>sys_ui_section</sys_class_name>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-11-26 17:10:47</sys_created_on>
+            <sys_created_on>2026-11-26 17:44:31</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
-            <sys_id>83bd39a173701310a980ff604ab8b7cc</sys_id>
+            <sys_id>5975c26173b01310a980ff604ab8b7bf</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_name>x_2320799_meditr_0_equipment</sys_name>
             <sys_overrides/>
             <sys_package display_value="MediTrack" source="x_2320799_meditr_0">c5c86edb736c1310a980ff604ab8b762</sys_package>
             <sys_policy/>
             <sys_scope display_value="MediTrack">c5c86edb736c1310a980ff604ab8b762</sys_scope>
-            <sys_update_name>sys_ui_section_83bd39a173701310a980ff604ab8b7cc</sys_update_name>
+            <sys_update_name>sys_ui_section_5975c26173b01310a980ff604ab8b7bf</sys_update_name>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-11-26 17:10:47</sys_updated_on>
+            <sys_updated_on>2026-11-26 17:44:31</sys_updated_on>
             <sys_user/>
             <title>true</title>
             <view display_value="Default view" name="NULL">Default view</view>

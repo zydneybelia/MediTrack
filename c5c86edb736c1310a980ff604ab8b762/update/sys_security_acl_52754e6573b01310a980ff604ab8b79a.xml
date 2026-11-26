@@ -7,24 +7,24 @@
         <condition/>
         <controlled_by_refs/>
         <decision_type>allow</decision_type>
-        <description>Allow delete for records in x_2320799_meditr_0_equipment, for users with role x_2320799_meditr_0.admin.</description>
+        <description>Allow write for records in x_2320799_meditr_0_equipment, for users with role x_2320799_meditr_0.admin.</description>
         <local_or_existing>Existing</local_or_existing>
         <name>x_2320799_meditr_0_equipment</name>
-        <operation display_value="delete">delete</operation>
+        <operation display_value="write">write</operation>
         <script/>
         <security_attribute/>
         <sys_class_name>sys_security_acl</sys_class_name>
         <sys_created_by>admin</sys_created_by>
-        <sys_created_on>2026-11-26 17:10:55</sys_created_on>
-        <sys_id>ddcdfda573701310a980ff604ab8b735</sys_id>
+        <sys_created_on>2026-11-26 17:44:34</sys_created_on>
+        <sys_id>52754e6573b01310a980ff604ab8b79a</sys_id>
         <sys_mod_count>2</sys_mod_count>
         <sys_name>x_2320799_meditr_0_equipment</sys_name>
         <sys_package display_value="MediTrack" source="x_2320799_meditr_0">c5c86edb736c1310a980ff604ab8b762</sys_package>
         <sys_policy/>
         <sys_scope display_value="MediTrack">c5c86edb736c1310a980ff604ab8b762</sys_scope>
-        <sys_update_name>sys_security_acl_ddcdfda573701310a980ff604ab8b735</sys_update_name>
+        <sys_update_name>sys_security_acl_52754e6573b01310a980ff604ab8b79a</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-11-26 17:10:56</sys_updated_on>
+        <sys_updated_on>2026-11-26 17:44:35</sys_updated_on>
         <type display_value="record">record</type>
     </sys_security_acl>
 </record_update>

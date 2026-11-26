@@ -7,24 +7,24 @@
         <condition/>
         <controlled_by_refs/>
         <decision_type>allow</decision_type>
-        <description>Allow create for records in x_2320799_meditr_0_equipment, for users with role x_2320799_meditr_0.admin.</description>
+        <description>Allow read for records in x_2320799_meditr_0_equipment, for users with role x_2320799_meditr_0.user.</description>
         <local_or_existing>Existing</local_or_existing>
         <name>x_2320799_meditr_0_equipment</name>
-        <operation display_value="create">create</operation>
+        <operation display_value="read">read</operation>
         <script/>
         <security_attribute/>
         <sys_class_name>sys_security_acl</sys_class_name>
         <sys_created_by>admin</sys_created_by>
-        <sys_created_on>2026-11-26 17:10:52</sys_created_on>
-        <sys_id>accdbda573701310a980ff604ab8b755</sys_id>
+        <sys_created_on>2026-11-26 17:44:33</sys_created_on>
+        <sys_id>71750e6573b01310a980ff604ab8b7c0</sys_id>
         <sys_mod_count>2</sys_mod_count>
         <sys_name>x_2320799_meditr_0_equipment</sys_name>
         <sys_package display_value="MediTrack" source="x_2320799_meditr_0">c5c86edb736c1310a980ff604ab8b762</sys_package>
         <sys_policy/>
         <sys_scope display_value="MediTrack">c5c86edb736c1310a980ff604ab8b762</sys_scope>
-        <sys_update_name>sys_security_acl_accdbda573701310a980ff604ab8b755</sys_update_name>
+        <sys_update_name>sys_security_acl_71750e6573b01310a980ff604ab8b7c0</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-11-26 17:10:54</sys_updated_on>
+        <sys_updated_on>2026-11-26 17:44:34</sys_updated_on>
         <type display_value="record">record</type>
     </sys_security_acl>
 </record_update>
