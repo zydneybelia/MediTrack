@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="b147866973b01310a980ff604ab8b7c5" extends="task" label="Fault Report" max_length="40" name="x_2320799_meditr_0_fault_report" type="collection">
+        <element label="Reported by" max_length="32" name="reported_by" reference="imp_user" type="reference"/>
+        <element label="AI summary" max_length="4000" name="ai_summary" type="string"/>
+        <element choice="3" label="Category" max_length="40" name="category" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Electrical" sequence="0" value="electrical"/>
+                <element inactive_on_update="false" label="Other" sequence="4" value="other"/>
+                <element inactive_on_update="false" label="Mechanical" sequence="1" value="mechanical"/>
+                <element inactive_on_update="false" label="Software" sequence="2" value="software"/>
+                <element inactive_on_update="false" label="Calibration" sequence="3" value="calibration"/>
+            </choice>
+        </element>
+        <element label="Equipment" mandatory="true" max_length="32" name="equipment" reference="x_2320799_meditr_0_equipment" type="reference"/>
+    </element>
+</database>
