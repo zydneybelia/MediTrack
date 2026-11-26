@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="1abdf9a573701310a980ff604ab8b7a6" label="Equipment" max_length="40" name="x_2320799_meditr_0_equipment" type="collection">
+        <element choice="1" label="Status" max_length="255" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="In Service" sequence="0" value="in_service"/>
+                <element inactive_on_update="false" label="Retired" sequence="3" value="retired"/>
+                <element inactive_on_update="false" label="Under Repair" sequence="1" value="under_repair"/>
+                <element inactive_on_update="false" label="Out of Service" sequence="2" value="out_of_service"/>
+            </choice>
+        </element>
+        <element label="Location" max_length="40" name="location" type="string"/>
+        <element label="Name" mandatory="true" max_length="40" name="name" type="string"/>
+        <element label="Serial Number" max_length="40" name="serial_number" type="string"/>
+        <element label="Asset ID" mandatory="true" max_length="40" name="asset_id" type="string"/>
+        <element choice="1" label="Type" max_length="40" name="type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Ventilator" sequence="0" value="ventilator"/>
+                <element inactive_on_update="false" label="Other" sequence="5" value="other"/>
+                <element inactive_on_update="false" label="ECG Monitor" sequence="3" value="ecg_monitor"/>
+                <element inactive_on_update="false" label="Infusion Pump" sequence="1" value="infusion_pump"/>
+                <element inactive_on_update="false" label="X-Ray" sequence="2" value="x_ray"/>
+                <element inactive_on_update="false" label="Defibrillator" sequence="4" value="defibrillator"/>
+            </choice>
+        </element>
+    </element>
+</database>
