@@ -8,9 +8,9 @@
         <element label="Outcome" max_length="40" name="outcome" type="choice">
             <choice>
                 <element inactive_on_update="false" label="Unresolved" sequence="3" value="unresolved"/>
+                <element inactive_on_update="false" label="Replaced" sequence="2" value="replaced"/>
                 <element inactive_on_update="false" label="Parts Ordered" sequence="1" value="parts_ordered"/>
                 <element inactive_on_update="false" label="Fixed" sequence="0" value="fixed"/>
-                <element inactive_on_update="false" label="Replaced" sequence="2" value="replaced"/>
             </choice>
         </element>
         <index name="index">
