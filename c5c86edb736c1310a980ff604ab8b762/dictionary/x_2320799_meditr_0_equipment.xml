@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="3c75ca6573b01310a980ff604ab8b761" max_length="40" name="x_2320799_meditr_0_equipment" type="collection">
+        <element label="Asset ID" max_length="40" name="asset_id" type="string"/>
+    </element>
+</database>

@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_ui_action">
+    <sys_ui_action action="INSERT_OR_UPDATE">
+        <action_name/>
+        <active>true</active>
+        <client>false</client>
+        <client_script_v2><![CDATA[function onClick(g_form) {
+
+}]]></client_script_v2>
+        <comments/>
+        <condition/>
+        <form_action>true</form_action>
+        <form_button>true</form_button>
+        <form_button_icon/>
+        <form_button_v2>false</form_button_v2>
+        <form_context_menu>false</form_context_menu>
+        <form_link>false</form_link>
+        <form_menu_button_v2>false</form_menu_button_v2>
+        <form_style/>
+        <format_for_configurable_workspace>false</format_for_configurable_workspace>
+        <hint>Run AI analysis to categorize and summarize this fault report</hint>
+        <isolate_script>false</isolate_script>
+        <list_action>false</list_action>
+        <list_banner_button>false</list_banner_button>
+        <list_button>false</list_button>
+        <list_button_icon/>
+        <list_choice>false</list_choice>
+        <list_context_menu>false</list_context_menu>
+        <list_link>false</list_link>
+        <list_save_with_form_button>false</list_save_with_form_button>
+        <list_style/>
+        <messages/>
+        <name>Analyze Fault (AI)</name>
+        <onclick/>
+        <order>50</order>
+        <script><![CDATA[// Gather context data
+var faultReport = {
+    short_description: current.getValue("short_description") || "",
+    description: current.getValue("description") || "",
+    priority: current.getValue("priority") || "",
+    state: current.getValue("state") || ""
+};
+
+var equipment = { name: "", type: "", location: "" };
+var equipmentSysId = current.getValue("equipment") || "";
+if (equipmentSysId) {
+    var eqGr = new GlideRecord("x_2320799_meditr_0_equipment");
+    if (eqGr.get(equipmentSysId)) {
+        equipment.name = eqGr.getValue("name") || "";
+        equipment.type = eqGr.getValue("type") || "";
+        equipment.location = eqGr.getValue("location") || "";
+    }
+}
+
+var serviceHistory = [];
+if (equipmentSysId) {
+    var shGr = new GlideRecord("x_2320799_meditr_0_service_history");
+    shGr.addQuery("equipment", equipmentSysId);
+    shGr.orderByDesc("repair_date");
+    shGr.setLimit(10);
+    shGr.query();
+    while (shGr.next()) {
+        serviceHistory.push({
+            work_performed: shGr.getValue("work_performed") || "",
+            outcome: shGr.getValue("outcome") || "",
+            repair_date: shGr.getValue("repair_date") || ""
+        });
+    }
+}
+
+var contextData = JSON.stringify({
+    fault_report: faultReport,
+    equipment: equipment,
+    service_history: serviceHistory
+});
+
+// Build the prompt
+var prompt = "## Role\n" +
+    "You are a biomedical engineering AI specialist analyzing medical equipment fault reports.\n\n" +
+    "## Context\n" +
+    "Fault Report Number: " + current.getValue("number") + "\n" +
+    "Fault Report Data and Equipment Context: " + contextData + "\n\n" +
+    "## Instructions\n" +
+    "1. Analyze the fault description and any available service history.\n" +
+    "2. Determine the most appropriate category from: Electrical, Mechanical, Software, Calibration, Other.\n" +
+    "3. Generate a concise summary explaining the likely issue, possible root cause, and recommended next steps.\n\n" +
+    "## Output\n" +
+    "Return ONLY a valid JSON object (no markdown, no code fences) with exactly two fields:\n" +
+    "- category: one of Electrical, Mechanical, Software, Calibration, or Other\n" +
+    "- summary: a concise analysis text (max 500 words). Use spaces instead of newlines in the summary.";
+
+// Call Gemini API
+var apiKey = gs.getProperty("meditrack.gemini.api_key");
+var model = gs.getProperty("meditrack.gemini.model") || "gemini-1.5-flash";
+var endpoint = "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent?key=" + apiKey;
+
+var requestBody = JSON.stringify({
+    contents: [{ parts: [{ text: prompt }] }],
+    generationConfig: {
+        temperature: 0.2,
+        maxOutputTokens: 8000,
+        responseMimeType: "application/json"
+    }
+});
+
+try {
+    var restMessage = new sn_ws.RESTMessageV2();
+    restMessage.setEndpoint(endpoint);
+    restMessage.setHttpMethod("POST");
+    restMessage.setRequestHeader("Content-Type", "application/json");
+    restMessage.setRequestBody(requestBody);
+    restMessage.setHttpTimeout(30000);
+
+    var response, httpCode, body;
+	for (var attempt = 1; attempt <= 3; attempt++) {
+    response = restMessage.execute();
+    httpCode = response.getStatusCode();
+    body = response.getBody();
+    if (httpCode != 503 && httpCode != 429) break;
+    if (attempt < 3) gs.sleep(3000);
+	
+	}
+
+    if (httpCode == 200) {
+        var result = JSON.parse(body);
+        var text = result.candidates[0].content.parts[0].text || "";
+
+        // Clean the text: strip markdown code fences and normalize newlines
+        text = text.replace(/```json\s*/gi, "").replace(/```\s*/g, "").trim();
+        // Replace literal newlines inside JSON string values to prevent parse errors
+        text = text.replace(/\n/g, " ");
+
+        var aiResult = null;
+        try {
+            aiResult = JSON.parse(text);
+        } catch(pe) {
+            // Try extracting JSON object from surrounding text
+            var jsonMatch = text.match(/\{[^}]*\}/);
+            if (jsonMatch) {
+                try { aiResult = JSON.parse(jsonMatch[0]); } catch(pe2) {}
+            }
+        }
+
+        if (aiResult && (aiResult.category || aiResult.summary)) {
+            // Update the fault report record
+            var updateGr = new GlideRecord("x_2320799_meditr_0_fault_report");
+            if (updateGr.get(current.getUniqueValue())) {
+                if (aiResult.category) {
+                    updateGr.setValue("category", aiResult.category.toLowerCase());
+                }
+                if (aiResult.summary) {
+                    updateGr.setValue("ai_summary", aiResult.summary);
+                }
+                updateGr.update();
+            }
+
+            var cat = (aiResult.category || "Unknown").replace(/&/g, "&amp;").replace(/</g, "&lt;");
+            var summary = (aiResult.summary || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            gs.addInfoMessage("<b>AI Analysis Complete</b><br/><br/><b>Category:</b> " + cat + "<br/><br/><b>Summary:</b><br/>" + summary);
+        } else {
+            // Fallback: show raw text and save it to ai_summary anyway
+            var updateGr2 = new GlideRecord("x_2320799_meditr_0_fault_report");
+            if (updateGr2.get(current.getUniqueValue())) {
+                updateGr2.setValue("ai_summary", text.substring(0, 4000));
+                updateGr2.update();
+            }
+            var safeText = text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            gs.addInfoMessage("<b>AI Analysis:</b><br/>" + safeText);
+        }
+    } else {
+        gs.addErrorMessage("Gemini API error (HTTP " + httpCode + "): " + body.substring(0, 300));
+    }
+} catch(e) {
+    gs.error("Fault Analyzer error: " + e.message);
+    gs.addErrorMessage("Fault Analyzer error: " + e.message);
+}
+action.setRedirectURL(current);]]></script>
+        <show_form_icon_only>false</show_form_icon_only>
+        <show_insert>true</show_insert>
+        <show_list_icon_only>false</show_list_icon_only>
+        <show_multiple_update>false</show_multiple_update>
+        <show_query>false</show_query>
+        <show_update>true</show_update>
+        <sys_class_name>sys_ui_action</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-01 16:12:50</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>0f606f4f73305710a980ff604ab8b752</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_name>Analyze Fault (AI)</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="MediTrack" source="x_2320799_meditr_0">c5c86edb736c1310a980ff604ab8b762</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MediTrack">c5c86edb736c1310a980ff604ab8b762</sys_scope>
+        <sys_update_name>sys_ui_action_0f606f4f73305710a980ff604ab8b752</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-06 13:54:07</sys_updated_on>
+        <table>x_2320799_meditr_0_fault_report</table>
+        <ui11_compatible>true</ui11_compatible>
+        <ui16_compatible>false</ui16_compatible>
+    </sys_ui_action>
+</record_update>
